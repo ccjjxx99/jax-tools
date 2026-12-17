@@ -85,8 +85,8 @@
     }
   },
   "hero": {
-    "brand": "OmniTools",
-    "description": "使用 OmniTools 提升您的工作效率，这是一款快速完成任务的终极工具包！数千个用户友好的实用程序，可直接通过浏览器编辑图像、文本、列表和数据。",
+    "brand": "JAX Tools",
+    "description": "PDF、图片、视频、音频与开发工具。文件在浏览器本地处理，无需上传。",
     "examples": {
       "calculateNumberSum": "计算数字和",
       "changeGifSpeed": "更改 GIF 速度",
@@ -102,7 +102,7 @@
       "noResult": "未找到结果 请尝试调整搜索或筛选条件",
       "placeholder": "搜索所有工具"
     },
-    "title": "快速完成工作"
+    "title": "在线工具箱"
   },
   "inputFooter": {
     "clear": "清除",

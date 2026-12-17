@@ -62,7 +62,7 @@ export default function ToolLayout({
       sx={{ backgroundColor: 'background.default' }}
     >
       <Helmet>
-        <title>{`${toolTitle} - OmniTools`}</title>
+        <title>{`${toolTitle} - JAX Tools`}</title>
       </Helmet>
       <Box width={'85%'}>
         <ToolHeader

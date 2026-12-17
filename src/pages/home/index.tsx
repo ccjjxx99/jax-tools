@@ -1,4 +1,4 @@
-import { Box, useTheme } from '@mui/material';
+import { Box, Link, Typography, useTheme } from '@mui/material';
 import Hero from 'components/Hero';
 import Categories from './Categories';
 import { Helmet } from 'react-helmet';
@@ -29,7 +29,7 @@ export default function Home() {
       justifyContent={'center'}
       width={'100%'}
     >
-      <Helmet title={'OmniTools'} />
+      <Helmet title={'JAX Tools'} />
       <Hero />
       <Box my={3}>
         <UserTypeFilter
@@ -38,6 +38,9 @@ export default function Home() {
         />
       </Box>
       <Categories />
+      <Typography variant="caption" color="text.secondary" sx={{ mt: 4, textAlign: 'center' }}>
+        Powered by <Link href="https://github.com/iib0011/omni-tools" target="_blank" rel="noopener noreferrer">OmniTools</Link> · MIT License
+      </Typography>
     </Box>
   );
 }

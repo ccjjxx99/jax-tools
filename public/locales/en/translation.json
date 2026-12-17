@@ -93,8 +93,8 @@
     }
   },
   "hero": {
-    "brand": "OmniTools",
-    "description": "Boost your productivity with OmniTools, the ultimate toolkit for getting things done quickly! Access thousands of user-friendly utilities for editing images, text, lists, and data, all directly from your browser.",
+    "brand": "JAX Tools",
+    "description": "PDF, image, video, audio and developer tools. Files are processed in your browser, not uploaded.",
     "examples": {
       "calculateNumberSum": "Calculate number sum",
       "changeGifSpeed": "Change GIF speed",
@@ -110,7 +110,7 @@
       "noResult": "No results found, Try adjusting your search or filter criteria",
       "placeholder": "Search all tools"
     },
-    "title": "Get Things Done Quickly with"
+    "title": "Your everyday toolbox"
   },
   "inputFooter": {
     "clear": "Clear",

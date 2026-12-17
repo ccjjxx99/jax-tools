@@ -42,7 +42,7 @@ i18n
       'uk',
       'zh'
     ],
-    fallbackLng: 'en',
+    fallbackLng: ['zh', 'en'],
     interpolation: {
       escapeValue: false // react already safes from xss => https://www.i18next.com/translation-function/interpolation#unescape
     },
@@ -50,6 +50,7 @@ i18n
       loadPath: '/locales/{{lng}}/{{ns}}.json'
     },
     detection: {
+      order: ['localStorage', 'navigator'],
       lookupLocalStorage: 'lang',
       caches: ['localStorage'] // cache the detected lang back to localStorage
     }

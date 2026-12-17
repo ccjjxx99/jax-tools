@@ -5,8 +5,6 @@ import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
 import { Link, useNavigate } from 'react-router-dom';
-import logo from 'assets/logo.png';
-import logoWhite from 'assets/logo-white.png';
 import {
   Drawer,
   List,
@@ -47,7 +45,7 @@ const Navbar: React.FC<NavbarProps> = ({
   mode,
   onChangeMode: onChangeMode
 }) => {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const navigate = useNavigate();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
@@ -113,41 +111,9 @@ const Navbar: React.FC<NavbarProps> = ({
             : 'ic:round-contrast'
       }
     />,
-    <Icon
-      key="discord"
-      onClick={() => window.open('https://discord.gg/SDbbn3hT4b', '_blank')}
-      style={{ cursor: 'pointer' }}
-      fontSize={30}
-      icon={'ic:baseline-discord'}
-    />,
-    <iframe
-      key="github-star"
-      src="https://ghbtns.com/github-btn.html?user=iib0011&repo=omni-tools&type=star&count=true&size=large"
-      frameBorder="0"
-      scrolling="0"
-      width="150"
-      height="30"
-      title="GitHub"
-    ></iframe>,
-    <Button
-      key="translate"
-      onClick={() => {
-        window.open(
-          'https://www.locize.app/register?invitation=YOIH0Dyz3KHh3uQFCGYe9v1QOUoq8W5ySgmlwjX9cSypeJmt8F40brDtVbXb71fK',
-          '_blank'
-        );
-      }}
-      sx={{ borderRadius: '100px' }}
-      variant={'contained'}
-      startIcon={
-        <Icon
-          style={{ cursor: 'pointer' }}
-          fontSize={25}
-          icon={'ix:language-filled'}
-        />
-      }
-    >
-      {t('navbar.helpTranslate')}
+    <Button key="github" color="inherit" component="a"
+      href="https://github.com/ccjjxx99/jax-tools" target="_blank" rel="noopener noreferrer">
+      GitHub
     </Button>
   ];
   const drawerList = (
@@ -185,10 +151,12 @@ const Navbar: React.FC<NavbarProps> = ({
       >
         <Stack direction="row" spacing={1.5} alignItems="center">
           <Link to="/">
-            <img
-              src={theme.palette.mode === 'light' ? logo : logoWhite}
-              width={isMobile ? '120px' : '200px'}
-            />
+            <Stack direction="row" spacing={1} alignItems="center">
+              <img src="/jax.svg" alt="" width="36" height="36" />
+              <Typography fontWeight={750} fontSize={{ xs: 19, md: 24 }} color="text.primary" sx={{ whiteSpace: 'nowrap' }}>
+                JAX Tools
+              </Typography>
+            </Stack>
           </Link>
           <Typography
             component="span"
@@ -196,12 +164,13 @@ const Navbar: React.FC<NavbarProps> = ({
             sx={{
               color: 'text.secondary',
               fontWeight: 600,
-              whiteSpace: 'nowrap'
+              whiteSpace: 'nowrap',
+              display: { xs: 'none', md: 'inline' }
             }}
           >
             v{__APP_VERSION__} (
             <a
-              href={`https://github.com/iib0011/omni-tools/tree/${__COMMIT_HASH__}`}
+              href={`https://github.com/ccjjxx99/jax-tools/tree/${__COMMIT_HASH__}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: 'inherit' }}

@@ -134,7 +134,7 @@ export default function Hero() {
             display={'inline'}
             color={'primary'}
           >
-            {t('translation:hero.brand')}
+            JAX Tools
           </Typography>
         </Typography>
       </Stack>

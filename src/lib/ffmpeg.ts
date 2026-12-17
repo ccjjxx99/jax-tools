@@ -1,8 +1,17 @@
 import { FFmpeg } from '@ffmpeg/ffmpeg';
-import { toBlobURL } from '@ffmpeg/util';
+const BASE_URL = '/vendor/ffmpeg';
 
-const CORE_VERSION = '0.12.6';
-const BASE_URL = `https://unpkg.com/@ffmpeg/core@${CORE_VERSION}/dist/esm`;
+async function loadWasm(): Promise<string> {
+  const manifestResponse = await fetch(`${BASE_URL}/manifest.json`);
+  if (!manifestResponse.ok) throw new Error('FFmpeg manifest unavailable');
+  const { parts } = (await manifestResponse.json()) as { parts: string[] };
+  const chunks = await Promise.all(parts.map(async (part) => {
+    const response = await fetch(`${BASE_URL}/${part}`);
+    if (!response.ok) throw new Error('FFmpeg asset unavailable: ' + part);
+    return response.arrayBuffer();
+  }));
+  return URL.createObjectURL(new Blob(chunks, { type: 'application/wasm' }));
+}
 
 let ffmpegInstance: FFmpeg | null = null;
 let loadingPromise: Promise<FFmpeg> | null = null;
@@ -21,16 +30,15 @@ async function getFFmpeg(): Promise<FFmpeg> {
     loadingPromise = (async () => {
       const ffmpeg = new FFmpeg();
 
-      await ffmpeg.load({
-        coreURL: await toBlobURL(
-          `${BASE_URL}/ffmpeg-core.js`,
-          'text/javascript'
-        ),
-        wasmURL: await toBlobURL(
-          `${BASE_URL}/ffmpeg-core.wasm`,
-          'application/wasm'
-        )
-      });
+      const wasmURL = await loadWasm();
+      try {
+        await ffmpeg.load({
+          coreURL: new URL(`${BASE_URL}/ffmpeg-core.js`, location.origin).href,
+          wasmURL
+        });
+      } finally {
+        URL.revokeObjectURL(wasmURL);
+      }
 
       ffmpegInstance = ffmpeg;
 
